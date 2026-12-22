@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phonics Search</title>
+  <meta name="description" content="A word-path puzzle for children learning phonics.">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Phonics Search">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/andika-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1><span id="theme-icon" aria-hidden="true"></span> <span id="theme-name"></span></h1>
+      <span id="timer" hidden></span>
+      <span id="stars" class="stars"></span>
+      <button id="open-settings" class="round" aria-label="Settings for grown-ups">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="play">
+        <p id="message" role="status" aria-live="polite"></p>
+        <div id="board" role="group" aria-label="Sound tiles">
+          <svg id="ribbons" aria-hidden="true"></svg>
+          <div id="tiles"></div>
+        </div>
+      </section>
+      <section class="side">
+        <ul id="slots" aria-label="Words to find"></ul>
+        <div class="controls">
+          <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6 4 11l5 5M4 11h10a5 5 0 0 1 0 10h-2"/></svg>Undo</button>
+          <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4"/></svg>Start again</button>
+          <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0V16h-7z"/></svg>Help me</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="win" aria-labelledby="win-title">
+    <div class="burst" aria-hidden="true"></div>
+    <h2 id="win-title">You did it!</h2>
+    <p>Can you read the words you found?</p>
+    <ul id="win-words"></ul>
+    <p id="win-stats" class="note"></p>
+    <button id="next" class="primary">Next puzzle</button>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Settings</h2>
+      <p id="welcome" class="note" hidden>Choose the sounds your child is learning at school. You can change this at any time.</p>
+      <fieldset>
+        <legend>Phonics level</legend>
+        <div id="levels"></div>
+        <p class="note">Each level also uses words from the levels before it. Schools teach sounds in slightly different orders, so go by the sounds listed.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Puzzle size</legend>
+        <div id="sizes" class="segmented"></div>
+      </fieldset>
+      <label class="row">Theme <select id="theme"></select></label>
+      <label class="row">Picture clues <input type="checkbox" role="switch" data-setting="pictures"></label>
+      <label class="row">Say words aloud <input type="checkbox" role="switch" data-setting="speech"></label>
+      <label class="row">Sound effects <input type="checkbox" role="switch" data-setting="sfx"></label>
+      <label class="row">Capital letters <input type="checkbox" role="switch" data-setting="capitals"></label>
+      <label class="row">Show timer <input type="checkbox" role="switch" data-setting="timer"></label>
+      <p id="stats" class="note"></p>
+      <button type="button" id="install" class="secondary" hidden>Install on this device</button>
+      <p id="install-help" class="note" hidden>To install on iPad or iPhone, tap Share in Safari, then Add to Home Screen.</p>
+      <button class="primary" value="done">Play</button>
+    </form>
+  </dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
